@@ -1,0 +1,49 @@
+digraph DashboardMap {
+ graph [rankdir=LR, bgcolor="#f7f9fc", pad="0.35", nodesep="0.34", ranksep="0.85", splines=ortho, fontname="Arial", label="ALUMNICONNECT · ADMIN DASHBOARD → DATA MODEL MAP", labelloc=t, fontsize=22, fontcolor="#102b57"];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.18,0.12", color="#d3dce8", fillcolor="#ffffff", fontcolor="#17345f"];
+ edge [fontname="Arial", fontsize=9, color="#8191a8", fontcolor="#465a74", penwidth=1.4, arrowsize=0.7];
+ subgraph cluster_pages {
+  label="Existing React Admin Pages"; color="#d6dfed"; style="rounded"; fontsize=14; fontcolor="#17345f";
+  p_dash [label="Dashboard", fillcolor="#eaf1fb"];
+  p_alumni [label="Alumni Records"];
+  p_events [label="Event Management"];
+  p_visits [label="Visit Log"];
+  p_engage [label="Engagement Points"];
+  p_ann [label="Announcements"];
+  p_year [label="Yearbook Availability"];
+  p_jobs [label="Job Opportunities"];
+  p_reports [label="Reports & Analytics"];
+  p_msg [label="Messages"];
+  p_settings [label="Settings"];
+ }
+ subgraph cluster_views {
+  label="Read Views / Aggregate Queries"; color="#d6dfed"; style="rounded"; fontsize=14; fontcolor="#17345f";
+  v_dash [label="admin_dashboard_summary", fillcolor="#e9f5ef"];
+  v_dir [label="admin_alumni_directory", fillcolor="#e9f5ef"];
+  v_event [label="admin_event_summary", fillcolor="#e9f5ef"];
+  v_dept [label="admin_department_summary", fillcolor="#e9f5ef"];
+ }
+ subgraph cluster_tables {
+  label="PostgreSQL Tables"; color="#d6dfed"; style="rounded"; fontsize=14; fontcolor="#17345f";
+  t_users [label="users · alumni_profiles"];
+  t_events [label="events · event_registrations"];
+  t_visits [label="visit_logs"];
+  t_points [label="user_points · point_transactions\nachievement_levels · badges · user_badges\nrewards · reward_redemptions"];
+  t_ann [label="announcements"];
+  t_year [label="yearbooks"];
+  t_jobs [label="job_opportunities"];
+  t_msg [label="conversations · messages"];
+  t_settings [label="app_settings · admin_audit_logs"];
+ }
+ p_dash -> v_dash; p_dash -> v_event; p_dash -> v_dir;
+ p_alumni -> v_dir; v_dir -> t_users;
+ p_events -> v_event; v_event -> t_events;
+ p_visits -> t_visits;
+ p_engage -> t_points;
+ p_ann -> t_ann;
+ p_year -> t_year;
+ p_jobs -> t_jobs;
+ p_reports -> v_dash; p_reports -> v_dept; v_dept -> t_users; p_reports -> t_visits; p_reports -> t_points;
+ p_msg -> t_msg;
+ p_settings -> t_settings;
+}

@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "AlumniConnect",
+    "slug": "alumniconnect-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#062f78"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ph.edu.columban.alumniconnect"
+    },
+    "android": {
+      "package": "ph.edu.columban.alumniconnect",
+      "adaptiveIcon": {
+        "backgroundColor": "#062f78"
+      }
+    },
+    "plugins": [],
+    "extra": {
+      "projectDescription": "Alumni information and engagement system for Columban College Inc."
+    }
+  }
+}

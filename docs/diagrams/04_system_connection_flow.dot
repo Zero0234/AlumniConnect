@@ -1,0 +1,28 @@
+digraph SystemFlow {
+ graph [rankdir=TB, bgcolor="#f7f9fc", pad="0.35", nodesep="0.45", ranksep="0.65", splines=ortho, fontname="Arial", label="ALUMNICONNECT · APPLICATION CONNECTION FLOW", labelloc=t, fontsize=22, fontcolor="#102b57"];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, margin="0.22,0.15", color="#cbd6e4", fillcolor="#ffffff", fontcolor="#17345f"];
+ edge [fontname="Arial", fontsize=10, color="#647995", fontcolor="#314b6b", penwidth=1.7, arrowsize=0.8];
+ users [label="ALUMNI / ALUMNI OFFICE USERS", fillcolor="#f7f1df", color="#c19b40", width=3.4];
+ subgraph cluster_clients {
+  label="Presentation Tier"; color="#b9c8dc"; style="rounded"; fontsize=15; fontcolor="#17345f";
+  mobile [label="React Native / Expo\nAlumni Mobile App", fillcolor="#eaf1fb"];
+  admin [label="React.js / Vite\nExisting Admin Dashboard", fillcolor="#eaf1fb"];
+ }
+ api [label="Node.js / Express API\nJWT verification · admin role checks\nrequest validation · business logic", fillcolor="#e9f5ef", color="#5b9d7d", width=4.2];
+ subgraph cluster_supabase {
+  label="Supabase Platform"; color="#b9c8dc"; style="rounded"; fontsize=15; fontcolor="#17345f";
+  auth [label="Supabase Auth\nauth.users · JWT sessions", fillcolor="#f3edfb", color="#8c76b7"];
+  db [label="PostgreSQL Database\n20 relational tables · Foreign Keys · RLS", fillcolor="#eaf1fb"];
+ }
+ fcm [label="Firebase Cloud Messaging\nMobile push delivery", fillcolor="#fff4df", color="#c19b40"];
+ users -> mobile [label="uses"];
+ users -> admin [label="authorized staff"];
+ mobile -> api [label="HTTPS / Bearer JWT"];
+ admin -> auth [label="sign in / refresh session"];
+ admin -> api [label="HTTPS / Bearer JWT"];
+ api -> auth [label="verify token / identity"];
+ api -> db [label="queries / updates\nRLS-aware request client"];
+ db -> api [label="rows / aggregates"];
+ api -> fcm [label="publish announcement / event"];
+ fcm -> mobile [label="device push token"];
+}

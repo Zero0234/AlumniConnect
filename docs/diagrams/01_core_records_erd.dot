@@ -1,0 +1,71 @@
+digraph AlumniCore {
+  graph [rankdir=LR, bgcolor="#f7f9fc", pad="0.35", nodesep="0.45", ranksep="0.85", splines=ortho, fontname="Arial", label="ALUMNICONNECT · CORE RECORDS & INSTITUTIONAL CONTENT", labelloc=t, fontsize=22, fontcolor="#102b57"];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#63748b", fontcolor="#31445d", penwidth=1.6, arrowsize=0.75];
+
+  users [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#1e4b89">
+      <TR><TD BGCOLOR="#123a75"><FONT COLOR="white" POINT-SIZE="15"><B>users</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#eaf1fb"><B>PK</B> id · auth.users.id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">email · role · is_active</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">created_at · updated_at</TD></TR>
+    </TABLE>>];
+  profiles [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#1e4b89">
+      <TR><TD BGCOLOR="#123a75"><FONT COLOR="white" POINT-SIZE="15"><B>alumni_profiles</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#eaf1fb"><B>PK/FK</B> id → users.id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">alumni_number · name · contact</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">batch_year · degree_program</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">department · employment · verified</TD></TR>
+    </TABLE>>];
+  announcements [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#9a741c">
+      <TR><TD BGCOLOR="#9a741c"><FONT COLOR="white" POINT-SIZE="14"><B>announcements</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#fbf4df"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">title · content · category</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white"><B>FK</B> author_id → users.id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">is_published · is_pinned</TD></TR>
+    </TABLE>>];
+  events [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#9a741c">
+      <TR><TD BGCOLOR="#9a741c"><FONT COLOR="white" POINT-SIZE="14"><B>events</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#fbf4df"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">title · event_type · event_date</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">venue · capacity · status</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white"><B>FK</B> created_by → users.id</TD></TR>
+    </TABLE>>];
+  registrations [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#38775c">
+      <TR><TD BGCOLOR="#256347"><FONT COLOR="white" POINT-SIZE="14"><B>event_registrations</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#e9f5ef"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white"><B>FK</B> event_id → events.id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white"><B>FK</B> user_id → users.id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">status · registered_at</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">UNIQUE(event_id, user_id)</TD></TR>
+    </TABLE>>];
+  jobs [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#9a741c">
+      <TR><TD BGCOLOR="#9a741c"><FONT COLOR="white" POINT-SIZE="14"><B>job_opportunities</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#fbf4df"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">title · company_name · job_type</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">location · description · expires_at</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white"><B>FK</B> posted_by → users.id</TD></TR>
+    </TABLE>>];
+  yearbooks [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#9a741c">
+      <TR><TD BGCOLOR="#9a741c"><FONT COLOR="white" POINT-SIZE="14"><B>yearbooks</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="#fbf4df"><B>PK</B> id</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">batch_year UNIQUE · title</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white">is_available · copies_available</TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white"><B>FK</B> updated_by → users.id</TD></TR>
+    </TABLE>>];
+
+  users -> profiles [dir=both, arrowtail=none, arrowhead=none, label="1 : 1\naccount profile"];
+  users -> announcements [label="1 : many\nauthor_id"];
+  users -> events [label="1 : many\ncreated_by"];
+  users -> jobs [label="1 : many\nposted_by"];
+  users -> yearbooks [label="1 : many\nupdated_by"];
+  users -> registrations [label="1 : many\nuser_id"];
+  events -> registrations [label="1 : many\nevent_id"];
+  {rank=same; announcements; jobs; yearbooks;}
+}
